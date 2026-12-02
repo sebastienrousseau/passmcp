@@ -110,7 +110,9 @@ func (r *Registrar) Register(ctx context.Context, md *ServerMetadata, opts Regis
 	return nil, ErrRegistrationUnsupported
 }
 
-func (r *Registrar) dynamicRegister(ctx context.Context, endpoint string, opts RegistrationOptions) (*Registration, error) {
+// registrationRequest builds the RFC 7591 registration POST, filling
+// application_type from the redirect URIs when the caller left it empty.
+func registrationRequest(ctx context.Context, endpoint string, opts RegistrationOptions) (*http.Request, error) {
 	md := opts.Metadata
 	if md.ApplicationType == "" {
 		md.ApplicationType = applicationType(md.RedirectURIs)
@@ -127,6 +129,14 @@ func (r *Registrar) dynamicRegister(ctx context.Context, endpoint string, opts R
 	req.Header.Set("Accept", "application/json")
 	if opts.InitialAccessToken != "" {
 		req.Header.Set("Authorization", "Bearer "+opts.InitialAccessToken)
+	}
+	return req, nil
+}
+
+func (r *Registrar) dynamicRegister(ctx context.Context, endpoint string, opts RegistrationOptions) (*Registration, error) {
+	req, err := registrationRequest(ctx, endpoint, opts)
+	if err != nil {
+		return nil, err
 	}
 	resp, err := r.httpClient().Do(req)
 	if err != nil {
