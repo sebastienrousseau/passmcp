@@ -16,6 +16,8 @@ project announces that a change felt big.
 
 ## [Unreleased]
 
+## [0.0.11]
+
 ### Added
 
 - **ClusterFuzzLite fuzzes every pull request.** The 13 native Go fuzz
