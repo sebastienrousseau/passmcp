@@ -158,7 +158,11 @@ func (c *Client) checkIssuer(last *ConnectResult, iss string) error {
 			return fmt.Errorf("%w: %s advertises RFC 9207 but the redirect carried no iss", ErrIssuerMismatch, want)
 		}
 		return nil
-	case strings.TrimSuffix(iss, "/") != strings.TrimSuffix(want, "/"):
+	case iss != want:
+		// Simple string comparison, as RFC 9207 section 2.4 and the
+		// 2026-07-28 authorization specification require: no case folding,
+		// no trailing-slash or other normalisation before it. A tolerant
+		// comparison is room for a second issuer to pass as the first.
 		return fmt.Errorf("%w: redirect says %q, the code was requested from %q", ErrIssuerMismatch, iss, want)
 	}
 	return nil
