@@ -108,7 +108,8 @@ There is no event stream to open, so `protocol.get_stream` expects `405`.
 
 ### What was removed should be gone — or declared
 
-`initialize` and `ping` are not part of this revision. A server that still
+`initialize`, `ping`, `logging/setLevel`, `resources/subscribe` and
+`resources/unsubscribe` are not part of this revision. A server that still
 answers them is in one of two situations, and from outside they look
 identical: either it serves both generations deliberately, or it is carrying
 handlers no current client will ever call.

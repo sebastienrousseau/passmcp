@@ -9,13 +9,13 @@ description: >-
 
 # The check inventory
 
-passmcp runs **139 checks** across **9 phases**.
+passmcp runs **143 checks** across **9 phases**.
 
 22 of them apply only to a server that is a program rather than a URL, and
 replace the ones that have no meaning over a pipe. A run reports every check it
 did not make, by id and with the reason, rather than leaving it out.
 
-138 of those are fixed, and 1 is a family whose id is built at run time —
+142 of those are fixed, and 1 is a family whose id is built at run time —
 one check per value the run encounters, marked `*` below.
 
 This file is generated from the source: every check is created through
@@ -37,13 +37,14 @@ that is what a reader sees in a report.
 | <span id="check-net-tls-cert" data-can-fail="true"></span>`net.tls.cert` | Certificate validity window |
 | <span id="check-net-tls-version" data-can-fail="true"></span>`net.tls.version` | TLS version is 1.2 or newer |
 
-## discovery — 16 checks
+## discovery — 17 checks
 
 | Check | What it looks for |
 |---|---|
 | <span id="check-discovery-as" data-can-fail="true"></span>`discovery.as` | Authorization server metadata (RFC 8414 / OIDC) |
 | <span id="check-discovery-as-grants" data-can-fail="false"></span>`discovery.as.grants` | Grant types advertised |
 | <span id="check-discovery-as-https" data-can-fail="true"></span>`discovery.as.https` | Authorization server uses HTTPS |
+| <span id="check-discovery-as-iss" data-can-fail="true"></span>`discovery.as.iss` | Authorization responses carry iss (RFC 9207) |
 | <span id="check-discovery-as-pkce" data-can-fail="true"></span>`discovery.as.pkce` | PKCE S256 advertised |
 | <span id="check-discovery-assemble" data-can-fail="true"></span>`discovery.assemble` | Assemble discovery |
 | <span id="check-discovery-challenge" data-can-fail="true"></span>`discovery.challenge` | WWW-Authenticate challenge |
@@ -86,7 +87,7 @@ that is what a reader sees in a report.
 | <span id="check-handshake-session" data-can-fail="false"></span>`handshake.session` | Mcp-Session-Id issued |
 | <span id="check-handshake-stateless" data-can-fail="true"></span>`handshake.stateless` | Stateless session setup |
 
-## protocol — 23 checks
+## protocol — 25 checks
 
 | Check | What it looks for |
 |---|---|
@@ -99,11 +100,13 @@ that is what a reader sees in a report.
 | <span id="check-protocol-id_echo" data-can-fail="true"></span>`protocol.id_echo` | Response id matches request id |
 | <span id="check-protocol-invalid_params" data-can-fail="true"></span>`protocol.invalid_params` | tools/call without a name is rejected |
 | <span id="check-protocol-malformed_json" data-can-fail="true"></span>`protocol.malformed_json` | Malformed JSON is rejected |
+| <span id="check-protocol-meta_required" data-can-fail="true"></span>`protocol.meta_required` | A request without its required _meta is rejected |
 | <span id="check-protocol-missing_session" data-can-fail="true"></span>`protocol.missing_session` | A request without Mcp-Session-Id is rejected |
 | <span id="check-protocol-mrtr" data-can-fail="true"></span>`protocol.mrtr` | Requests for client input are answerable |
 | <span id="check-protocol-notification_ack" data-can-fail="true"></span>`protocol.notification_ack` | notifications/initialized is acknowledged with 202 |
 | <span id="check-protocol-origin" data-can-fail="true"></span>`protocol.origin` | A foreign Origin is rejected |
 | <span id="check-protocol-ping" data-can-fail="true"></span>`protocol.ping` | _(title computed at run time)_ |
+| <span id="check-protocol-result_type" data-can-fail="true"></span>`protocol.result_type` | Results carry a resultType |
 | <span id="check-protocol-routing_headers" data-can-fail="true"></span>`protocol.routing_headers` | Mirrored routing headers are validated |
 | <span id="check-protocol-tasks-capability" data-can-fail="false"></span>`protocol.tasks.capability` | Task methods require the declared capability |
 | <span id="check-protocol-tasks-lifecycle" data-can-fail="false"></span>`protocol.tasks.lifecycle` | A task reaches a terminal state and keeps it |
@@ -114,7 +117,7 @@ that is what a reader sees in a report.
 | <span id="check-protocol-unknown_tool" data-can-fail="true"></span>`protocol.unknown_tool` | Unknown tool is reported |
 | <span id="check-protocol-version_header" data-can-fail="false"></span>`protocol.version_header` | Bad MCP-Protocol-Version is rejected |
 
-## catalog — 32 checks
+## catalog — 33 checks
 
 | Check | What it looks for |
 |---|---|
@@ -144,6 +147,7 @@ that is what a reader sees in a report.
 | <span id="check-catalog-tools-idempotency" data-can-fail="true"></span>`catalog.tools.idempotency` | Tools say whether a repeated call is safe |
 | <span id="check-catalog-tools-input_schema" data-can-fail="true"></span>`catalog.tools.input_schema` | inputSchema is a JSON Schema object |
 | <span id="check-catalog-tools-list" data-can-fail="true"></span>`catalog.tools.list` | tools/list |
+| <span id="check-catalog-tools-names" data-can-fail="true"></span>`catalog.tools.names` | Tool names use the recommended characters and length |
 | <span id="check-catalog-tools-order" data-can-fail="true"></span>`catalog.tools.order` | tools/list order is stable |
 | <span id="check-catalog-tools-output_schema" data-can-fail="true"></span>`catalog.tools.output_schema` | Tools declare outputSchema |
 | <span id="check-catalog-tools-schema_valid" data-can-fail="true"></span>`catalog.tools.schema_valid` | Tool schemas are structurally valid JSON Schema |

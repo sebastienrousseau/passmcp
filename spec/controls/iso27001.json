@@ -633,6 +633,9 @@
     "catalog.tools.list": {
       "none": "catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control"
     },
+    "catalog.tools.names": {
+      "none": "catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control"
+    },
     "catalog.tools.order": {
       "none": "catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control"
     },
@@ -668,6 +671,11 @@
       "controls": [
         "A.8.5",
         "A.8.24"
+      ]
+    },
+    "discovery.as.iss": {
+      "controls": [
+        "A.8.5"
       ]
     },
     "discovery.as.pkce": {
@@ -918,6 +926,9 @@
         "A.8.29"
       ]
     },
+    "protocol.meta_required": {
+      "none": "protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires"
+    },
     "protocol.missing_session": {
       "none": "protocol conformance: the specification says a server SHOULD refuse a request without its session id, and one that serves it shows no access control was bypassed, so no control in this framework is evidenced"
     },
@@ -934,6 +945,9 @@
       ]
     },
     "protocol.ping": {
+      "none": "protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires"
+    },
+    "protocol.result_type": {
       "none": "protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires"
     },
     "protocol.routing_headers": {

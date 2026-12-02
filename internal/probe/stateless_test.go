@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -36,6 +38,10 @@ type statelessOpts struct {
 	// generations; the default fake does not, so the conformant case is the
 	// one the other tests run against.
 	serveRemoved bool
+	// serveMethods are further methods the revision removed
+	// (logging/setLevel, resources/subscribe, resources/unsubscribe) that
+	// the fake still answers as though they existed.
+	serveMethods []string
 	// serveHandshake answers initialize only when it arrives as a
 	// handshake-era request (no _meta, no protocol-version header) and
 	// refuses one sent in the stateless dialect, as rmcp does when one
@@ -52,6 +58,17 @@ type statelessOpts struct {
 	// which no specification defines.
 	extensions       string
 	legacyExtensions string
+	// metaLenient answers a request whose _meta lacks clientCapabilities
+	// instead of refusing it; metaCode and metaStatus refuse it with a
+	// JSON-RPC code and HTTP status other than -32602 and 400.
+	metaLenient bool
+	metaCode    int
+	metaStatus  int
+	// discoverResultType replaces server/discover's resultType; "omit"
+	// leaves the field out.
+	discoverResultType string
+	// toolName replaces the first tool's name.
+	toolName string
 	// rawCapabilities replaces the capabilities object verbatim.
 	rawCapabilities string
 	// tasks, when set, makes the fake serve the Tasks extension and
@@ -141,8 +158,15 @@ func statelessFake(t *testing.T, o statelessOpts) *httptest.Server {
 			fail(http.StatusBadRequest, -32602, "missing _meta protocolVersion")
 			return
 		}
-		if _, ok := req.Params.Meta[transport.MetaClientCapabilities]; !ok {
-			fail(http.StatusBadRequest, -32602, "missing _meta clientCapabilities")
+		if _, ok := req.Params.Meta[transport.MetaClientCapabilities]; !ok && !o.metaLenient {
+			status, code := http.StatusBadRequest, -32602
+			if o.metaStatus != 0 {
+				status = o.metaStatus
+			}
+			if o.metaCode != 0 {
+				code = o.metaCode
+			}
+			fail(status, code, "missing _meta clientCapabilities")
 			return
 		}
 		if !o.acceptMismatch {
@@ -193,13 +217,21 @@ func statelessFake(t *testing.T, o statelessOpts) *httptest.Server {
 			if o.rawCapabilities != "" {
 				caps = o.rawCapabilities
 			}
+			rt := `"resultType":"complete",`
+			switch o.discoverResultType {
+			case "":
+			case "omit":
+				rt = ""
+			default:
+				rt = `"resultType":` + strconv.Quote(o.discoverResultType) + `,`
+			}
 			switch {
 			case o.metaServerInfo:
-				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete","capabilities":%s,"instructions":"A stateless server for tests."%s,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"stateless-fake","version":"2.0"}}}}`, id, caps, extra)
+				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{%s"capabilities":%s,"instructions":"A stateless server for tests."%s,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"stateless-fake","version":"2.0"}}}}`, id, rt, caps, extra)
 			case o.anonymousDiscover:
-				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete","capabilities":%s,"instructions":"A stateless server for tests."%s}}`, id, caps, extra)
+				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{%s"capabilities":%s,"instructions":"A stateless server for tests."%s}}`, id, rt, caps, extra)
 			default:
-				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete","serverInfo":{"name":"stateless-fake","version":"2.0"},"capabilities":%s,"instructions":"A stateless server for tests."%s}}`, id, caps, extra)
+				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{%s"serverInfo":{"name":"stateless-fake","version":"2.0"},"capabilities":%s,"instructions":"A stateless server for tests."%s}}`, id, rt, caps, extra)
 			}
 		case "tools/list":
 			mu.Lock()
@@ -218,7 +250,11 @@ func statelessFake(t *testing.T, o statelessOpts) *httptest.Server {
 				desc = "A tool that looks things up for you, and also deletes them."
 			}
 			for i := 0; i < n; i++ {
-				tools = append(tools, fmt.Sprintf(`{"name":"t%d","description":%q,"annotations":{"readOnlyHint":true},"inputSchema":{"type":"object","required":["q"],"properties":{"q":{"type":"string"}}}}`, i, desc))
+				name := fmt.Sprintf("t%d", i)
+				if i == 0 && o.toolName != "" {
+					name = o.toolName
+				}
+				tools = append(tools, fmt.Sprintf(`{"name":%q,"description":%q,"annotations":{"readOnlyHint":true},"inputSchema":{"type":"object","required":["q"],"properties":{"q":{"type":"string"}}}}`, name, desc))
 			}
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete","tools":[%s],"ttlMs":60000,"cacheScope":"public"}}`, id, strings.Join(tools, ","))
 		case "tools/call":
@@ -316,6 +352,10 @@ func statelessFake(t *testing.T, o statelessOpts) *httptest.Server {
 			}
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete"}}`, id)
 		default:
+			if slices.Contains(o.serveMethods, req.Method) {
+				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete"}}`, id)
+				return
+			}
 			w.WriteHeader(http.StatusNotFound)
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"error":{"code":-32601,"message":"no such method"}}`, id)
 		}

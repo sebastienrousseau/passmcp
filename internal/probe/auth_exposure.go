@@ -63,6 +63,7 @@ func (s *Session) listToolsUnauthenticated(ctx context.Context) (*unauthenticate
 		return nil, fmt.Errorf("no credential-free transport")
 	}
 	cctx := telemetry.WithPhase(ctx, "auth", "unauthenticated catalogue")
+	defer bareDialect(s)()
 
 	if !s.Stateless() {
 		// The session this returns is deliberately kept: without it the

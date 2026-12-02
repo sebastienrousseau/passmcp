@@ -16,6 +16,60 @@ project announces that a change felt big.
 
 ## [Unreleased]
 
+### Added
+
+- **ClusterFuzzLite fuzzes every pull request.** The 13 native Go fuzz
+  targets `make fuzz` runs are built with libFuzzer and AddressSanitizer
+  (`.clusterfuzzlite/`) and fuzzed for five minutes per pull request
+  (`cflite_pr.yml`). The actions and the OSS-Fuzz builder image are
+  pinned and listed in `SBOM.md`.
+
+- **Four checks for MCP `2026-07-28` rules that had none**, taking the
+  inventory to 143. `protocol.meta_required` sends a request whose
+  `_meta` lacks `clientCapabilities` and expects `-32602` with HTTP 400.
+  `protocol.result_type` requires `resultType` on every result and fails
+  a value no client recognises. `catalog.tools.names` warns on tool names
+  outside 1-128 characters of `A-Z a-z 0-9 _ - .`. `discovery.as.iss`
+  warns when the authorization server does not advertise RFC 9207 `iss`,
+  the defence against mix-up attacks. Each carries remediation and
+  SOC 2, ISO 27001 and GDPR mappings.
+
+### Changed
+
+- **`protocol.deprecated_features` asks for every method `2026-07-28`
+  removed**: `logging/setLevel`, `resources/subscribe` and
+  `resources/unsubscribe` as well as `initialize` and `ping`.
+- **`discovery.registration` warns when dynamic client registration is
+  the only path**, as `2026-07-28` deprecates it in favour of Client ID
+  Metadata Documents. Offered beside CIMD it still passes.
+- **The embedded web shell is built with ssg 0.0.77.**
+- Dependencies: `golang.org/x/sys` v0.50.0, the `tools` module group and
+  ten GitHub Actions, from Dependabot (#60, #62, #64).
+
+### Fixed
+
+- **OAuth-protected `2026-07-28` servers can be diagnosed.** The revision
+  was settled with one credential-free request, which a protected server
+  answers 401, so passmcp fell back to `initialize` and the run stopped at
+  the handshake. A challenge now defers the decision until the auth phase
+  holds a token. The probes on the credential-free transport
+  (`auth.unauthenticated_tools`, `auth.rejects_garbage`,
+  `auth.wrong_audience`) now speak the server's revision too: before, a
+  conformant `2026-07-28` server refused them as malformed, which hid an
+  open catalogue or an accepted bad token.
+- **`resilience.stateless` runs on protected servers.** Its two fresh
+  connections carried no credentials, so a server requiring a token
+  refused the first request and the check was skipped. Both now carry the
+  operator's credentials.
+- **The RFC 9207 `iss` on an authorization redirect is compared
+  exactly.** A trailing slash was trimmed from both sides first, which
+  the specification forbids and which let a second issuer pass as the
+  first.
+- **Dynamic client registration sends `application_type`**: `native` for
+  loopback or private-scheme redirect URIs, `web` otherwise, as
+  `2026-07-28` requires. `auth.ClientMetadata` gains `ApplicationType`.
+- **`SBOM.md` records `golang.org/x/sys` v0.50.0**, matching `go.mod`.
+
 ## [0.0.10] - 2026-11-13
 
 ### Added

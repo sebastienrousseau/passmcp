@@ -58,6 +58,8 @@ func phaseProtocol(ctx context.Context, s *Session) []Finding {
 	// And what it has not removed. Transport-agnostic like the four above,
 	// so it runs over a pipe too.
 	out = append(out, checkDeprecatedFeatures(ctx, s))
+	out = append(out, probeMetaRequired(s, raw, live))
+	out = append(out, probeResultType(s, raw, live, liveParams))
 
 	// From here on the probes are about the HTTP binding rather than about
 	// MCP. Over a pipe they are named and skipped: a report that simply

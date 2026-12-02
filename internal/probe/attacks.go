@@ -105,9 +105,9 @@ func checkWrongAudience(ctx context.Context, s *Session) Finding {
 		return c.skip("no token for another resource was supplied: obtain one from your authorization server for a different resource and pass it with --wrong-audience-token-env NAME; passmcp never forges one")
 	}
 	tr := s.Bare
-	id := tr.NextID()
+	defer bareDialect(s)()
 	raw, err := tr.Do(telemetry.WithPhase(ctx, "auth", "wrong-audience token"), transport.RawOptions{
-		Request: &transport.Request{JSONRPC: "2.0", ID: &id, Method: "initialize", Params: initParams(s)},
+		Request: bareAuthRequest(s, tr.NextID()),
 		Headers: map[string]string{"Authorization": "Bearer " + tok}, OmitSession: true,
 	})
 	tr.Reset()

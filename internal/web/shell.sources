@@ -3,4 +3,4 @@
 # committed build that no longer matches its sources is caught, which is a
 # thing nothing else notices: the shell is embedded at compile time and a
 # stale one builds perfectly.
-1628cab5706647801decff819b5639266894f11217c17cf0d1fc9ac8d640b751
+d7f5466df788b2ae2aecaa6edf6f353151f9b89ce5eb543d0faa51e7e0dd9e43

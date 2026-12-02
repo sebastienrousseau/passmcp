@@ -218,7 +218,9 @@ is worse than one that omits them.
   request (`.github/workflows/secret-scan.yml`).
 - **`govulncheck`, `gosec` and `staticcheck` run on every pull request**
   (`.github/workflows/security.yml`, `.github/workflows/ci.yml`).
-- **The parsing boundaries are fuzzed** (`.github/workflows/fuzz.yml`):
+- **The parsing boundaries are fuzzed** (`.github/workflows/fuzz.yml`, and
+  ClusterFuzzLite with AddressSanitizer on every pull request,
+  `.github/workflows/cflite_pr.yml`):
   `FuzzParseWWWAuthenticate` in `auth`, `FuzzReadSSE` and
   `FuzzHeaderValue` in `transport`, `FuzzValidate` and `FuzzArguments`
   in `diagnostics`, and `FuzzString` in `internal/termsafe`. Every byte

@@ -107,6 +107,7 @@ is the cross-platform matrix.
 | Check inventory | `make checks-verify` (regenerate with `make checks`) |
 | Acceptance-criteria trace | `make trace-check` (report only: `make trace`) |
 | Fuzz targets | `make fuzz` |
+| ClusterFuzzLite (pull requests: libFuzzer and AddressSanitizer) | not reproducible without the OSS-Fuzz image; `.clusterfuzzlite/build.sh` builds the same targets `make fuzz` runs |
 | Install contract | `make install-smoke` |
 | Manpage rendering | `make docs && groff -man -Tutf8 -ww build/man/passmcp.1 >/dev/null` |
 | Docs lint (markdown, spelling, links) | `pre-commit run --all-files` |

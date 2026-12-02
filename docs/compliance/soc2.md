@@ -39,7 +39,7 @@ builds a dated evidence bundle from attestations over an audit period.
 | CC5.1 | Control activities that mitigate risks | Not covered by passmcp: Selecting and deploying control activities through policy is an organisational process. |
 | CC5.2 | General control activities over technology | Not covered by passmcp: Selecting and deploying control activities through policy is an organisational process. |
 | CC5.3 | Control activities deployed through policies and procedures | Not covered by passmcp: Selecting and deploying control activities through policy is an organisational process. |
-| CC6.1 | Logical access security software, infrastructure and architectures | `a2a.unauthenticated`, `auth.rejects_garbage`, `auth.token`, `auth.token.expiry`, `auth.token.type`, `auth.unauthenticated_tools`, `auth.wrong_audience`, `discovery.as`, `discovery.as.grants`, `discovery.as.https`, `discovery.as.pkce`, `discovery.challenge`, `discovery.dpop`, `discovery.first_contact`, `discovery.prm`, `discovery.prm.resource`, `fs.credential_probe`, `handshake.session`, `protocol.bogus_session`, `resilience.token_refresh`, `stdio.environment` |
+| CC6.1 | Logical access security software, infrastructure and architectures | `a2a.unauthenticated`, `auth.rejects_garbage`, `auth.token`, `auth.token.expiry`, `auth.token.type`, `auth.unauthenticated_tools`, `auth.wrong_audience`, `discovery.as`, `discovery.as.grants`, `discovery.as.https`, `discovery.as.iss`, `discovery.as.pkce`, `discovery.challenge`, `discovery.dpop`, `discovery.first_contact`, `discovery.prm`, `discovery.prm.resource`, `fs.credential_probe`, `handshake.session`, `protocol.bogus_session`, `resilience.token_refresh`, `stdio.environment` |
 | CC6.2 | Registration and authorisation of new users before access | `auth.registration`, `discovery.enterprise_managed`, `discovery.registration` |
 | CC6.3 | Authorisation, modification and removal of access, by role and least privilege | `auth.token.scope`, `catalog.tools.annotation_honesty`, `catalog.tools.annotations`, `catalog.tools.idempotency`, `discovery.challenge.scope` |
 | CC6.4 | Restriction of physical access to facilities and assets | Not covered by passmcp: Physical access is outside what a network or process test can observe. |
@@ -105,6 +105,7 @@ builds a dated evidence bundle from attestations over an audit period.
 | `catalog.tools.idempotency` | CC6.3 |
 | `catalog.tools.input_schema` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.list` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
+| `catalog.tools.names` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.order` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.output_schema` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.schema_valid` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
@@ -114,6 +115,7 @@ builds a dated evidence bundle from attestations over an audit period.
 | `discovery.as` | CC6.1 |
 | `discovery.as.grants` | CC6.1 |
 | `discovery.as.https` | CC6.1, CC6.7 |
+| `discovery.as.iss` | CC6.1 |
 | `discovery.as.pkce` | CC6.1 |
 | `discovery.assemble` | None: records how passmcp ran (its configuration, mode or the credentials it was given), which says nothing about the server's controls |
 | `discovery.challenge` | CC6.1 |
@@ -171,11 +173,13 @@ builds a dated evidence bundle from attestations over an audit period.
 | `protocol.id_echo` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.invalid_params` | CC7.1 |
 | `protocol.malformed_json` | CC7.1 |
+| `protocol.meta_required` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.missing_session` | None: protocol conformance: the specification says a server SHOULD refuse a request without its session id, and one that serves it shows no access control was bypassed, so no control in this framework is evidenced |
 | `protocol.mrtr` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.notification_ack` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.origin` | CC6.6 |
 | `protocol.ping` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
+| `protocol.result_type` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.routing_headers` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.tasks.capability` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.tasks.lifecycle` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |

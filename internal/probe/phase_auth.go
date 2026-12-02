@@ -245,37 +245,6 @@ func discoverServerMetadata(ctx context.Context, s *Session, c *check, disc *aut
 	return nil, c.fail(Critical, detail, advice)
 }
 
-// serverMetadataFindings checks what the authorization server metadata
-// offers a client: PKCE, grant types and a way to register.
-func serverMetadataFindings(s *Session, md *auth.ServerMetadata) []Finding {
-	var out []Finding
-	c := s.check("discovery.as.pkce", "PKCE S256 advertised")
-	switch {
-	case len(md.CodeChallengeMethodsSupported) == 0:
-		out = append(out, c.warn("code_challenge_methods_supported is absent", "advertise S256; MCP clients must use PKCE"))
-	case contains(md.CodeChallengeMethodsSupported, "S256"):
-		out = append(out, c.pass("S256"))
-	default:
-		out = append(out, c.fail(Major, "S256 not supported: "+strings.Join(md.CodeChallengeMethodsSupported, ","), "support S256"))
-	}
-	c = s.check("discovery.as.grants", "Grant types advertised")
-	if len(md.GrantTypesSupported) == 0 {
-		out = append(out, c.info("grant_types_supported absent (defaults apply)"))
-	} else {
-		out = append(out, c.info(strings.Join(md.GrantTypesSupported, ", ")))
-	}
-	c = s.check("discovery.registration", "Client registration path")
-	switch {
-	case md.ClientIDMetadataDocumentSupported:
-		out = append(out, c.pass("client ID metadata documents supported"+dcrNote(md)))
-	case md.RegistrationEndpoint != "":
-		out = append(out, c.pass("dynamic client registration at "+md.RegistrationEndpoint))
-	default:
-		out = append(out, c.warn("neither CIMD nor dynamic registration offered", "agents will need pre-registered client ids; passmcp uses --client-id"))
-	}
-	return out
-}
-
 // firstPolicyError returns the first refusal among errs, or nil when they
 // were all ordinary fetch failures.
 func firstPolicyError(errs []error) *auth.PolicyError {
@@ -286,13 +255,6 @@ func firstPolicyError(errs []error) *auth.PolicyError {
 		}
 	}
 	return nil
-}
-
-func dcrNote(md *auth.ServerMetadata) string {
-	if md.RegistrationEndpoint != "" {
-		return " (dynamic registration also available)"
-	}
-	return ""
 }
 
 func contains(ss []string, s string) bool {
@@ -338,6 +300,9 @@ func phaseAuth(ctx context.Context, s *Session) []Finding {
 	if !s.RequiresAuth {
 		return out
 	}
+	// With a token in hand, settle the revision first contact could not
+	// (settleEra): the probes below and every later phase depend on it.
+	s.settleEra(ctx)
 	// Negative probes: a server that "requires" auth must reject bad tokens,
 	// and a good token issued for somebody else is a bad token here.
 	return append(out, rejectsGarbageToken(ctx, s), checkWrongAudience(ctx, s))
@@ -443,9 +408,9 @@ func storedUserToken(ctx context.Context, s *Session) ([]Finding, bool) {
 func rejectsGarbageToken(ctx context.Context, s *Session) Finding {
 	c := s.check("auth.rejects_garbage", "Server rejects an invalid token")
 	tr := s.Bare
-	id := tr.NextID()
+	defer bareDialect(s)()
 	raw, err := tr.Do(telemetry.WithPhase(ctx, "auth", "garbage token"), transport.RawOptions{
-		Request: &transport.Request{JSONRPC: "2.0", ID: &id, Method: "initialize", Params: initParams(s)},
+		Request: bareAuthRequest(s, tr.NextID()),
 		Headers: map[string]string{"Authorization": "Bearer passmcp-invalid-token-" + s.TraceID[:8]}, OmitSession: true,
 	})
 	tr.Reset()

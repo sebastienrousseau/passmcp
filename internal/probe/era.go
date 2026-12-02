@@ -108,6 +108,10 @@ func statelessProbe(ctx context.Context, s *Session, tr *transport.Streamable, p
 	case isStatelessMethodNotFound(err):
 		// It took the request; it just does not implement the optional RPC.
 		return nil, true
+	case tr == s.Bare && isAuthChallenge(err):
+		// Refused for want of credentials, which says nothing about the
+		// revision: a protected server challenges every request alike.
+		s.eraDeferred = true
 	}
 	return nil, false
 }
@@ -121,27 +125,6 @@ func isStatelessMethodNotFound(err error) bool {
 		he.StatusCode == http.StatusNotFound &&
 		he.RPCError != nil &&
 		he.RPCError.Code == transport.CodeMethodNotFound
-}
-
-// settleEra decides which generation the server speaks, before anything
-// depends on the answer. It is credential-free and costs one request.
-//
-// Under the handshake revisions the era was implicit: initialize either
-// worked or it did not. The stateless revision removed initialize, so a
-// diagnostic that opens with one learns nothing from a server that speaks
-// it — the refusal is about the missing method, not about authorization.
-func (s *Session) settleEra(ctx context.Context) {
-	if s.Era != nil || s.Opts.SkipEraCheck {
-		return
-	}
-	if disc, ok := statelessProbe(ctx, s, s.Bare, "discovery"); ok {
-		s.Era = &passmcp.Negotiation{
-			Era: passmcp.EraStateless, Version: passmcp.StatelessVersions[0], Discovered: disc,
-			Reason: "it answered a stateless request",
-		}
-		return
-	}
-	s.Era = &passmcp.Negotiation{Era: passmcp.EraSession, Reason: "it did not answer a stateless request"}
 }
 
 // Stateless reports whether the server speaks the stateless revision.
@@ -345,11 +328,16 @@ func (s *Session) checkStatelessness(ctx context.Context) Finding {
 	}
 
 	// Two transports means two connection pools, so the second request
-	// cannot inherit anything the first established.
-	base := &http.Client{Transport: s.Transport, Timeout: s.Opts.CallTimeout}
-	first := transport.New(s.Opts.Endpoint, base)
+	// cannot inherit anything the first established. Both carry the
+	// operator's credentials: on a protected server a bare connection is
+	// refused before the property is ever tested.
+	rt := s.Transport
+	if h, ok := s.Client.HTTP(); ok && h.Client != nil && h.Client.Transport != nil {
+		rt = h.Client.Transport
+	}
+	first := transport.New(s.Opts.Endpoint, &http.Client{Transport: rt, Timeout: s.Opts.CallTimeout})
 	first.SetDialect(dialect())
-	second := transport.New(s.Opts.Endpoint, &http.Client{Transport: s.Transport, Timeout: s.Opts.CallTimeout})
+	second := transport.New(s.Opts.Endpoint, &http.Client{Transport: rt, Timeout: s.Opts.CallTimeout})
 	second.SetDialect(dialect())
 
 	cctx := telemetry.WithPhase(ctx, "resilience", "statelessness")

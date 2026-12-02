@@ -55,7 +55,8 @@ what is observed.
 | `discovery.prm.resource` | the PRM's `resource` matches the endpoint |
 | `discovery.as` | RFC 8414 or OpenID discovery for each listed authorization server |
 | `discovery.as.https`, `discovery.as.pkce`, `discovery.as.grants` | TLS on the authorization server, S256 advertised, grant types |
-| `discovery.registration` | Client ID Metadata Documents or dynamic registration offered |
+| `discovery.as.iss` | the authorization server advertises RFC 9207 `iss` in authorization responses, the mix-up defence |
+| `discovery.registration` | Client ID Metadata Documents offered; dynamic registration alone is a warning, as `2026-07-28` deprecates it |
 | `discovery.dpop` | DPoP (RFC 9449) as the metadata and the 401 describe it: asymmetric proof algorithms only; a resource that requires bound tokens names algorithms at its authorization server and a `DPoP` challenge. Read, not exercised; absence is info while MCP's profile is a draft |
 | `discovery.enterprise_managed` | the Enterprise-Managed Authorization grant profile (ID-JAG): when advertised, `grant_types_supported` must include the JWT bearer grant it is presented with. Read, not exercised |
 | `discovery.override` | discovery bypassed because `--token-url` was given |
@@ -123,7 +124,9 @@ MCP specification require.
 |---|---|
 | `protocol.mrtr` | whether a request for client input can be answered: every `inputRequests` entry has a method and a correlation id. Emitted from the execution phase, where the observations exist |
 | `protocol.extensions` | the extensions `server/discover` advertises, separated into the specification's own and an author's, with their identifiers checked for reverse-DNS shape |
-| `protocol.deprecated_features` | whether a server on `2026-07-28` still answers `initialize` and `ping`, and whether `supportedVersions` says it means to |
+| `protocol.deprecated_features` | whether a server on `2026-07-28` still answers `initialize`, `ping`, `logging/setLevel`, `resources/subscribe` or `resources/unsubscribe`, and whether `supportedVersions` says it means to |
+| `protocol.meta_required` | on `2026-07-28`, a request missing `_meta` `clientCapabilities` draws -32602 and HTTP 400 |
+| `protocol.result_type` | on `2026-07-28`, a result carries `resultType`, and a value a client recognises |
 | `protocol.ping` | ping answers |
 | `protocol.unknown_method` | an unknown method returns JSON-RPC -32601, not an HTTP error |
 | `protocol.id_echo` | the response id matches the request id and `jsonrpc` is "2.0" |
@@ -150,6 +153,7 @@ Lists everything; invokes nothing.
 |---|---|
 | `catalog.tools.list`, `catalog.resources.list`, `catalog.prompts.list` | each list succeeds when its capability is declared, and nothing lists without one |
 | `catalog.tools.unique` | tool names are unique |
+| `catalog.tools.names` | tool names are 1 to 128 characters of `A-Z a-z 0-9 _ - .` |
 | `catalog.tools.order` | a second `tools/list` returns the same tools in the same order, citing both listings. A reshuffle warns: the specification allows it, but a client puts tools into the model's context in list order, so it defeats prompt caching. A catalogue that changed in between is noted; fewer than two tools is skipped without a request |
 | `catalog.tools.descriptions` | every tool has a description of at least 20 characters |
 | `catalog.tools.input_schema` | `inputSchema` describes an object |
