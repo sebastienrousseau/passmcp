@@ -10,7 +10,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"strings"
 	"unicode/utf8"
 )
@@ -28,6 +30,12 @@ type ClientMetadata struct {
 	Scope                   string   `json:"scope,omitempty"`
 	SoftwareID              string   `json:"software_id,omitempty"`
 	SoftwareVersion         string   `json:"software_version,omitempty"`
+	// ApplicationType is the OpenID Connect application_type, "native" or
+	// "web". Dynamic registration fills it from RedirectURIs when empty:
+	// the 2026-07-28 specification requires a client to send one, because
+	// an omitted value defaults to "web" and the server then applies web
+	// redirect rules to a native client's loopback redirect.
+	ApplicationType string `json:"application_type,omitempty"`
 }
 
 // Registration is the outcome of client registration.
@@ -103,7 +111,11 @@ func (r *Registrar) Register(ctx context.Context, md *ServerMetadata, opts Regis
 }
 
 func (r *Registrar) dynamicRegister(ctx context.Context, endpoint string, opts RegistrationOptions) (*Registration, error) {
-	body, err := json.Marshal(opts.Metadata)
+	md := opts.Metadata
+	if md.ApplicationType == "" {
+		md.ApplicationType = applicationType(md.RedirectURIs)
+	}
+	body, err := json.Marshal(md)
 	if err != nil {
 		return nil, err
 	}
@@ -138,6 +150,44 @@ func (r *Registrar) dynamicRegister(ctx context.Context, endpoint string, opts R
 	reg.Method = "dcr"
 	reg.Raw = raw
 	return &reg, nil
+}
+
+// applicationType derives the OpenID Connect application_type from the
+// redirect URIs: "native" when every one is a loopback http address or a
+// private-use scheme (RFC 8252 sections 7.1 and 7.3), "web" otherwise,
+// including when there are none.
+func applicationType(redirects []string) string {
+	if len(redirects) == 0 {
+		return "web"
+	}
+	for _, raw := range redirects {
+		if !nativeRedirect(raw) {
+			return "web"
+		}
+	}
+	return "native"
+}
+
+// nativeRedirect reports whether raw is a redirect only a native client
+// would register.
+func nativeRedirect(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return false
+	}
+	switch u.Scheme {
+	case "http":
+		h := u.Hostname()
+		if h == "localhost" {
+			return true
+		}
+		ip := net.ParseIP(h)
+		return ip != nil && ip.IsLoopback()
+	case "https", "":
+		return false
+	default:
+		return true
+	}
 }
 
 // truncate quotes at most n bytes of b, cut on a rune boundary so the
