@@ -33,6 +33,7 @@ var derivedChecks = map[string]string{
 	// Documents fetched by discovery and the exchange auth made.
 	"discovery.prm.resource": "the protected resource metadata cited by discovery.prm",
 	"discovery.as.pkce":      "the authorization server metadata cited by discovery.as",
+	"discovery.as.iss":       "the authorization server metadata cited by discovery.as",
 	"discovery.registration": "the authorization server metadata cited by discovery.as",
 	"auth.registration":      "the registration the auth phase performed",
 	"auth.token.type":        "the token response cited by auth.token",
@@ -49,6 +50,7 @@ var derivedChecks = map[string]string{
 
 	// The catalogue as listed.
 	"catalog.tools.unique":             "the tools/list responses cited by catalog.tools.list",
+	"catalog.tools.names":              "the tools/list responses cited by catalog.tools.list",
 	"catalog.tools.descriptions":       "the tools/list responses cited by catalog.tools.list",
 	"catalog.tools.input_schema":       "the tools/list responses cited by catalog.tools.list",
 	"catalog.tools.annotations":        "the tools/list responses cited by catalog.tools.list",

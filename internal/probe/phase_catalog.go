@@ -208,6 +208,7 @@ func findToolGaps(tools []passmcp.Tool) toolGaps {
 func auditTools(s *Session, tools []passmcp.Tool) []Finding {
 	g := findToolGaps(tools)
 	out := toolShapeFindings(s, g)
+	out = append(out, checkToolNames(s, tools))
 	out = append(out, checkSchemaValidity(s, tools))
 	// Whether the annotations exist, and then whether they are true.
 	// The second is the one passmcp has a stake in: it invokes what

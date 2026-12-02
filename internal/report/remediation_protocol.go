@@ -102,6 +102,35 @@ var protocolRemediations = map[string]Remediation{
 		},
 	},
 
+	"protocol.meta_required": {
+		Means: "On 2026-07-28 every request carries its protocol version and the " +
+			"client's capabilities in `params._meta`, and a request missing either " +
+			"is malformed. A server that answers anyway is assuming capabilities " +
+			"the client never declared: connection state the revision removed, put " +
+			"back by guesswork.",
+		Steps: []Step{
+			{"Validate the required _meta fields first",
+				"Before dispatching, check `io.modelcontextprotocol/protocolVersion` " +
+					"and `io.modelcontextprotocol/clientCapabilities`. Reject a request " +
+					"missing either with JSON-RPC -32602 (Invalid params)."},
+			{"Answer HTTP 400",
+				"The Streamable HTTP binding requires status 400 with that error, so " +
+					"a gateway can tell a malformed request from a failed one."},
+		},
+	},
+
+	"protocol.result_type": {
+		Means: "On 2026-07-28 every result says what kind of result it is. " +
+			"Clients read a missing `resultType` as `complete` only so that older " +
+			"servers keep working, and must treat a value they do not recognise " +
+			"as invalid, so a server sending one has every result rejected.",
+		Steps: []Step{
+			{"Set resultType on every result",
+				"`\"complete\"` for a finished result, `\"input_required\"` when the " +
+					"server needs something from the client first."},
+		},
+	},
+
 	"protocol.deprecated_features": {
 		Means: "The 2026-07-28 revision removed `initialize`, `ping`, " +
 			"`logging/setLevel`, `resources/subscribe`, `resources/unsubscribe` " +

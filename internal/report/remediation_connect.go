@@ -184,14 +184,44 @@ var connectRemediations = map[string]Remediation{
 		},
 	},
 
-	"discovery.registration": {
-		Means: "Dynamic client registration lets a client obtain its own " +
-			"credentials rather than being configured with a shared one. Without " +
-			"it, every client needs a secret provisioned by hand.",
+	"discovery.as.iss": {
+		Means: "The authorization server does not advertise RFC 9207. Without " +
+			"`iss` in the authorization response a client connected to several " +
+			"MCP servers cannot tell which authorization server a code came from, " +
+			"which is what a mix-up attack exploits: a malicious server gets a code " +
+			"an honest one minted redeemed at its own token endpoint.",
 		Steps: []Step{
-			{"Advertise registration_endpoint",
-				"Or accept that each client is registered manually — which is a " +
-					"defensible choice, and one worth stating in your own " +
+			{"Return iss on every authorization response",
+				"Success and error responses alike, set to the exact `issuer` in " +
+					"the metadata."},
+			{"Advertise it",
+				"`authorization_response_iss_parameter_supported: true`. A client " +
+					"that sees the flag must then reject a response without `iss`, " +
+					"which is what makes the protection hold."},
+		},
+		Note: "The 2026-07-28 authorization specification makes this a SHOULD " +
+			"for the authorization server, so passmcp reports it as a warning.",
+	},
+
+	"discovery.registration": {
+		Means: "How a client gets a client id from this authorization server. The " +
+			"2026-07-28 revision prefers Client ID Metadata Documents, where the " +
+			"client id is an HTTPS URL to a document describing the client, and " +
+			"deprecates Dynamic Client Registration (RFC 7591), which stays in the " +
+			"specification for at least twelve months. With neither, every client " +
+			"needs an id provisioned by hand.",
+		Steps: []Step{
+			{"Support Client ID Metadata Documents",
+				"Advertise `client_id_metadata_document_supported: true` and accept " +
+					"an HTTPS client id by fetching and validating the document it " +
+					"names. A client id that is a URL is portable across " +
+					"authorization servers and needs no registration call."},
+			{"Keep dynamic registration only for older clients",
+				"If `registration_endpoint` is already offered, keep it beside CIMD " +
+					"until the deprecation window closes. Require `application_type` " +
+					"on registration so redirect URI rules can be applied."},
+			{"Or register clients manually",
+				"A defensible choice, and one worth stating in your own " +
 					"documentation."},
 		},
 	},

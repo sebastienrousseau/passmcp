@@ -73,6 +73,9 @@ type rawSend struct {
 	// a pipe there are no headers, so they do nothing.
 	OmitProtocolVersion bool
 	OmitSession         bool
+	// Headers override the HTTP request's headers, as RawOptions.Headers
+	// does; over a pipe there are none to set.
+	Headers map[string]string
 }
 
 // rawReply is what came back.
@@ -94,6 +97,7 @@ func (s *Session) rawExchange(ctx context.Context, send rawSend) (rawReply, erro
 		raw, err := tr.Do(ctx, transport.RawOptions{
 			Request: send.Request, Body: send.Body, SkipDialect: send.SkipDialect,
 			OmitProtocolVersion: send.OmitProtocolVersion, OmitSession: send.OmitSession,
+			Headers: send.Headers,
 		})
 		if err != nil {
 			return rawReply{HTTP: true}, err

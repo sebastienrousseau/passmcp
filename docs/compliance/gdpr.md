@@ -26,7 +26,7 @@ builds a dated evidence bundle from attestations over an audit period.
 | Art. 25 | Data protection by design and by default | `auth.token.scope`, `catalog.tools.annotation_honesty`, `catalog.tools.annotations`, `catalog.tools.idempotency`, `discovery.challenge.scope` |
 | Art. 28 | Processor | Not covered by passmcp: Contracts between controller and processor are legal documents, not server behaviour. |
 | Art. 30 | Records of processing activities | `catalog.personal_data`, `egress.hosts`, `egress.undeclared_host` |
-| Art. 32 | Security of processing | `a2a.transport`, `a2a.unauthenticated`, `auth.rejects_garbage`, `auth.token`, `auth.token.expiry`, `auth.token.type`, `auth.unauthenticated_tools`, `auth.wrong_audience`, `catalog.text.secret_paths`, `catalog.toxic_combination`, `discovery.as`, `discovery.as.https`, `discovery.as.pkce`, `discovery.challenge`, `discovery.dpop`, `discovery.first_contact`, `discovery.prm`, `discovery.prm.resource`, `egress.hosts`, `egress.undeclared_host`, `fs.canary_exfiltrated`, `fs.credential_probe`, `net.scheme`, `net.tls`, `net.tls.cert`, `net.tls.version`, `protocol.origin`, `stdio.bind_all`, `stdio.environment`, `stdio.launch_config`, `stdio.post_init_connections` |
+| Art. 32 | Security of processing | `a2a.transport`, `a2a.unauthenticated`, `auth.rejects_garbage`, `auth.token`, `auth.token.expiry`, `auth.token.type`, `auth.unauthenticated_tools`, `auth.wrong_audience`, `catalog.text.secret_paths`, `catalog.toxic_combination`, `discovery.as`, `discovery.as.https`, `discovery.as.iss`, `discovery.as.pkce`, `discovery.challenge`, `discovery.dpop`, `discovery.first_contact`, `discovery.prm`, `discovery.prm.resource`, `egress.hosts`, `egress.undeclared_host`, `fs.canary_exfiltrated`, `fs.credential_probe`, `net.scheme`, `net.tls`, `net.tls.cert`, `net.tls.version`, `protocol.origin`, `stdio.bind_all`, `stdio.environment`, `stdio.launch_config`, `stdio.post_init_connections` |
 | Art. 33 | Notification of a personal data breach to the supervisory authority | Not covered by passmcp: Breach notification is an organisational process. |
 | Art. 35 | Data protection impact assessment | `catalog.personal_data` |
 | Art. 44 | General principle for transfers | `egress.hosts`, `egress.undeclared_host` |
@@ -75,6 +75,7 @@ builds a dated evidence bundle from attestations over an audit period.
 | `catalog.tools.idempotency` | Art. 25 |
 | `catalog.tools.input_schema` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.list` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
+| `catalog.tools.names` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.order` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.output_schema` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
 | `catalog.tools.schema_valid` | None: catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control |
@@ -84,6 +85,7 @@ builds a dated evidence bundle from attestations over an audit period.
 | `discovery.as` | Art. 32 |
 | `discovery.as.grants` | None: no data protection obligation is evidenced by this check |
 | `discovery.as.https` | Art. 32 |
+| `discovery.as.iss` | Art. 32 |
 | `discovery.as.pkce` | Art. 32 |
 | `discovery.assemble` | None: records how passmcp ran (its configuration, mode or the credentials it was given), which says nothing about the server's controls |
 | `discovery.challenge` | Art. 32 |
@@ -141,11 +143,13 @@ builds a dated evidence bundle from attestations over an audit period.
 | `protocol.id_echo` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.invalid_params` | None: no data protection obligation is evidenced by this check |
 | `protocol.malformed_json` | None: no data protection obligation is evidenced by this check |
+| `protocol.meta_required` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.missing_session` | None: no data protection obligation is evidenced by this check |
 | `protocol.mrtr` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.notification_ack` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.origin` | Art. 32 |
 | `protocol.ping` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
+| `protocol.result_type` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.routing_headers` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.tasks.capability` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |
 | `protocol.tasks.lifecycle` | None: protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires |

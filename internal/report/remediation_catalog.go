@@ -269,6 +269,22 @@ var catalogRemediations = map[string]Remediation{
 		},
 	},
 
+	"catalog.tools.names": {
+		Means: "A tool name falls outside the form the specification recommends: " +
+			"1 to 128 characters of A-Z, a-z, 0-9, underscore, hyphen and dot. " +
+			"Clients, gateways and model providers that cannot carry other " +
+			"characters rename the tool, reject it or drop it, so an agent may " +
+			"never see it under the name the server answers to.",
+		Steps: []Step{
+			{"Rename to the recommended set",
+				"Replace spaces and punctuation with underscores or hyphens, and " +
+					"keep names short. Names are case-sensitive, so do not rely on " +
+					"case alone to tell two tools apart."},
+		},
+		Note: "The rule is a SHOULD in the 2026-07-28 tools specification, so " +
+			"passmcp reports it as a warning.",
+	},
+
 	"catalog.tools.input_schema": {
 		Means: "An `inputSchema` is not a JSON Schema object. A client cannot " +
 			"generate arguments for it, cannot validate them, and in most SDKs will " +

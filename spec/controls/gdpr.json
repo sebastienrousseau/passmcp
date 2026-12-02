@@ -190,6 +190,9 @@
     "catalog.tools.list": {
       "none": "catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control"
     },
+    "catalog.tools.names": {
+      "none": "catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control"
+    },
     "catalog.tools.order": {
       "none": "catalogue or response quality: it affects how well an agent can use the server, not a security or privacy control"
     },
@@ -219,6 +222,11 @@
       "none": "no data protection obligation is evidenced by this check"
     },
     "discovery.as.https": {
+      "controls": [
+        "Art. 32"
+      ]
+    },
+    "discovery.as.iss": {
       "controls": [
         "Art. 32"
       ]
@@ -428,6 +436,9 @@
     "protocol.malformed_json": {
       "none": "no data protection obligation is evidenced by this check"
     },
+    "protocol.meta_required": {
+      "none": "protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires"
+    },
     "protocol.missing_session": {
       "none": "no data protection obligation is evidenced by this check"
     },
@@ -443,6 +454,9 @@
       ]
     },
     "protocol.ping": {
+      "none": "protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires"
+    },
+    "protocol.result_type": {
       "none": "protocol conformance and interoperability: it shows the server speaks MCP correctly, which no control in this framework requires"
     },
     "protocol.routing_headers": {
