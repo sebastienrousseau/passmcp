@@ -48,19 +48,23 @@ type quirks struct {
 	prmAS string
 	// prmExtra and asExtra add fields to the resource and authorization
 	// server metadata; dpopNonce sets a DPoP-Nonce header on the 401.
-	prmExtra          map[string]any
-	asExtra           map[string]any
-	dpopNonce         string
-	tokenScope        string // scope returned in the token (default: requested)
-	tokenNoExpiry     bool
-	tokenShortExpiry  bool
-	tokenType         string
-	protocolVersion   string
-	serverName        string
-	serverVersion     string
-	noCapabilities    bool
-	noInstructions    bool
-	stateless         bool
+	prmExtra         map[string]any
+	asExtra          map[string]any
+	dpopNonce        string
+	tokenScope       string // scope returned in the token (default: requested)
+	tokenNoExpiry    bool
+	tokenShortExpiry bool
+	tokenType        string
+	protocolVersion  string
+	serverName       string
+	serverVersion    string
+	noCapabilities   bool
+	noInstructions   bool
+	stateless        bool
+	// mcp, when set, answers every request that passed the auth gate in
+	// place of this fake's own handshake-era server: the stateless fake
+	// behind real authorization.
+	mcp               http.Handler
 	unknownMethodCode int  // JSON-RPC code for unknown methods (default -32601)
 	unknownMethodOK   bool // answer unknown methods with a result
 	unknownMethodHTTP int  // answer unknown methods with this HTTP status
@@ -309,6 +313,10 @@ func (f *fakeServer) handle(w http.ResponseWriter, r *http.Request) {
 			f.unauthorized(w, r)
 			return
 		}
+	}
+	if f.q.mcp != nil {
+		f.q.mcp.ServeHTTP(w, r)
+		return
 	}
 	if o := r.Header.Get("Origin"); o != "" && !f.q.originOpen && o != f.srv.URL {
 		st := f.q.originStatus

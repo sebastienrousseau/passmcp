@@ -300,6 +300,9 @@ func phaseAuth(ctx context.Context, s *Session) []Finding {
 	if !s.RequiresAuth {
 		return out
 	}
+	// With a token in hand, settle the revision first contact could not
+	// (settleEra): the probes below and every later phase depend on it.
+	s.settleEra(ctx)
 	// Negative probes: a server that "requires" auth must reject bad tokens,
 	// and a good token issued for somebody else is a bad token here.
 	return append(out, rejectsGarbageToken(ctx, s), checkWrongAudience(ctx, s))
@@ -405,9 +408,9 @@ func storedUserToken(ctx context.Context, s *Session) ([]Finding, bool) {
 func rejectsGarbageToken(ctx context.Context, s *Session) Finding {
 	c := s.check("auth.rejects_garbage", "Server rejects an invalid token")
 	tr := s.Bare
-	id := tr.NextID()
+	defer bareDialect(s)()
 	raw, err := tr.Do(telemetry.WithPhase(ctx, "auth", "garbage token"), transport.RawOptions{
-		Request: &transport.Request{JSONRPC: "2.0", ID: &id, Method: "initialize", Params: initParams(s)},
+		Request: bareAuthRequest(s, tr.NextID()),
 		Headers: map[string]string{"Authorization": "Bearer passmcp-invalid-token-" + s.TraceID[:8]}, OmitSession: true,
 	})
 	tr.Reset()
