@@ -22,7 +22,7 @@
       let
         pkgs = import nixpkgs { inherit system; };
 
-        # go.mod requires Go 1.26.9 or later (the standard library's
+        # go.mod requires Go 1.26.11 or later (the standard library's
         # security fixes), and nixpkgs' default go is 1.26.8 at the locked
         # revision; go_1_27 is 1.27.2, the toolchain the release image
         # builds with. The package and the dev shell use the same one.
