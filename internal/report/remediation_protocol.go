@@ -103,8 +103,10 @@ var protocolRemediations = map[string]Remediation{
 	},
 
 	"protocol.deprecated_features": {
-		Means: "The 2026-07-28 revision removed `initialize`, `ping` and the " +
-			"session. A server on that revision that still answers the first two " +
+		Means: "The 2026-07-28 revision removed `initialize`, `ping`, " +
+			"`logging/setLevel`, `resources/subscribe`, `resources/unsubscribe` " +
+			"and the session. A server on that revision that still answers those " +
+			"methods " +
 			"is in one of two situations, and they look identical from outside: " +
 			"either it deliberately serves older clients as well, or it is " +
 			"carrying handlers no current client will call. `supportedVersions` in " +

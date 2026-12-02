@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -36,6 +37,10 @@ type statelessOpts struct {
 	// generations; the default fake does not, so the conformant case is the
 	// one the other tests run against.
 	serveRemoved bool
+	// serveMethods are further methods the revision removed
+	// (logging/setLevel, resources/subscribe, resources/unsubscribe) that
+	// the fake still answers as though they existed.
+	serveMethods []string
 	// serveHandshake answers initialize only when it arrives as a
 	// handshake-era request (no _meta, no protocol-version header) and
 	// refuses one sent in the stateless dialect, as rmcp does when one
@@ -316,6 +321,10 @@ func statelessFake(t *testing.T, o statelessOpts) *httptest.Server {
 			}
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete"}}`, id)
 		default:
+			if slices.Contains(o.serveMethods, req.Method) {
+				fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"result":{"resultType":"complete"}}`, id)
+				return
+			}
 			w.WriteHeader(http.StatusNotFound)
 			fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%s,"error":{"code":-32601,"message":"no such method"}}`, id)
 		}

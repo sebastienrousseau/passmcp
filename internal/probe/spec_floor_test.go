@@ -56,6 +56,33 @@ func TestRemovedMethodsStillServedUndeclared(t *testing.T) {
 	}
 }
 
+// logging/setLevel, resources/subscribe and resources/unsubscribe were
+// removed by 2026-07-28 along with initialize and ping (changelog Major
+// changes 4 and 5). A server that still answers them is reported the same
+// way, named by what each one was for.
+func TestRemovedLoggingAndSubscriptionsStillServed(t *testing.T) {
+	s := runStateless(t, statelessFake(t, statelessOpts{
+		serveMethods: []string{"logging/setLevel", "resources/subscribe", "resources/unsubscribe"},
+	}), nil)
+	f, ok := findingByID(s, "protocol.deprecated_features")
+	if !ok {
+		t.Fatal("protocol.deprecated_features is missing")
+	}
+	if f.Status != Warn {
+		t.Fatalf("status = %s: %s", f.Status, f.Detail)
+	}
+	ev := strings.Join(f.Evidence, " ")
+	for _, want := range []string{
+		"logging/setLevel (the session log level)",
+		"resources/subscribe (resource subscriptions)",
+		"resources/unsubscribe (resource subscriptions)",
+	} {
+		if !strings.Contains(ev, want) {
+			t.Errorf("evidence does not name %q: %v", want, f.Evidence)
+		}
+	}
+}
+
 // Serving both generations is legitimate. supportedVersions is how a server
 // says so, and saying so is what turns the finding into a pass — otherwise
 // passmcp would be telling a deliberately compatible server to break itself,
@@ -98,7 +125,7 @@ func TestDeclaringVersionsItDoesNotServe(t *testing.T) {
 	if f.Status != Warn {
 		t.Fatalf("status = %s: %s", f.Status, f.Detail)
 	}
-	if !strings.Contains(f.Detail, "2025-11-25") || !strings.Contains(f.Detail, "neither") {
+	if !strings.Contains(f.Detail, "2025-11-25") || !strings.Contains(f.Detail, "none of") {
 		t.Errorf("detail does not describe the contradiction: %q", f.Detail)
 	}
 }

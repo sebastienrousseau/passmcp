@@ -27,8 +27,9 @@ import (
 // beside them is describing half the interface.
 //
 // The second is what the server has not removed. The revision deleted
-// initialize, ping and the session; a server that still answers the first
-// two is either supporting older clients deliberately — which is allowed,
+// initialize, ping, logging/setLevel, resources/subscribe,
+// resources/unsubscribe and the session; a server that still answers those
+// methods is either supporting older clients deliberately — which is allowed,
 // and which supportedVersions is how it says so — or carrying handlers that
 // no current client will ever call. Those two cases look identical from
 // outside and mean opposite things, which is why this check reads
@@ -137,20 +138,35 @@ type removedMethod struct {
 	Handshake bool
 }
 
-// removedMethods are the two the revision removed that a server can still be
-// asked about without changing anything. The session header and the GET
+// removedMethods are the methods the revision removed that a server can
+// still be asked about without changing anything: initialize with the
+// handshake, ping, logging/setLevel (the log level now travels in each
+// request's _meta) and resources/subscribe and resources/unsubscribe
+// (replaced by subscriptions/listen). The session header and the GET
 // event stream were removed too; protocol.get_stream covers the second, and
 // the first cannot be probed by asking for it — a server either issues one
 // or it does not, which handshake.session already reports.
 var removedMethods = []removedMethod{
 	{Method: "initialize", Was: "the opening handshake", Handshake: true},
 	{Method: "ping", Was: "liveness"},
+	{Method: "logging/setLevel", Was: "the session log level", Params: json.RawMessage(`{"level":"info"}`)},
+	{Method: "resources/subscribe", Was: "resource subscriptions", Params: json.RawMessage(`{"uri":"passmcp://probe/subscription"}`)},
+	{Method: "resources/unsubscribe", Was: "resource subscriptions", Params: json.RawMessage(`{"uri":"passmcp://probe/subscription"}`)},
+}
+
+// removedNames lists the removed methods for a report line.
+func removedNames() string {
+	names := make([]string, len(removedMethods))
+	for i, m := range removedMethods {
+		names[i] = m.Method
+	}
+	return list(names)
 }
 
 // checkDeprecatedFeatures asks whether the surface the revision removed is
 // actually gone.
 //
-// Answering initialize and ping is not a conformance failure: the
+// Answering the removed methods is not a conformance failure: the
 // compatibility rules let one server serve both generations, and a great
 // many will for years. What matters is whether the server says so.
 // supportedVersions is how a client learns it can fall back, and a server
@@ -164,7 +180,7 @@ func checkDeprecatedFeatures(ctx context.Context, s *Session) Finding {
 		// The generation itself is the finding here, and
 		// handshake.protocol_era makes it. A server on a handshake revision
 		// serving initialize is serving its own revision correctly.
-		return c.skip("this server speaks a handshake revision, where initialize and ping are the protocol; handshake.protocol_era reports the generation")
+		return c.skip("this server speaks a handshake revision, where these methods are the protocol; handshake.protocol_era reports the generation")
 	}
 
 	declared := handshakeVersionsDeclared(s)
@@ -183,10 +199,10 @@ func checkDeprecatedFeatures(ctx context.Context, s *Session) Finding {
 			// It declares the older revisions and does not serve them. That
 			// is worse than silence: a client will trust the declaration.
 			return c.warn(
-				fmt.Sprintf("supportedVersions declares %s, but neither initialize nor ping is answered", list(declared)),
+				fmt.Sprintf("supportedVersions declares %s, but none of %s is answered", list(declared), removedNames()),
 				"remove the handshake revisions from supportedVersions, or implement them. A client that reads the declaration will negotiate down to a revision this server does not actually serve, and the failure lands on the first call rather than here")
 		}
-		return c.pass("neither initialize nor ping is answered: the mechanisms " + passmcp.StatelessVersions[0] + " removed are gone")
+		return c.pass("none of " + removedNames() + " is answered: the mechanisms " + passmcp.StatelessVersions[0] + " removed are gone")
 	}
 
 	sort.Strings(served)

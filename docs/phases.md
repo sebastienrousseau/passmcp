@@ -123,7 +123,7 @@ MCP specification require.
 |---|---|
 | `protocol.mrtr` | whether a request for client input can be answered: every `inputRequests` entry has a method and a correlation id. Emitted from the execution phase, where the observations exist |
 | `protocol.extensions` | the extensions `server/discover` advertises, separated into the specification's own and an author's, with their identifiers checked for reverse-DNS shape |
-| `protocol.deprecated_features` | whether a server on `2026-07-28` still answers `initialize` and `ping`, and whether `supportedVersions` says it means to |
+| `protocol.deprecated_features` | whether a server on `2026-07-28` still answers `initialize`, `ping`, `logging/setLevel`, `resources/subscribe` or `resources/unsubscribe`, and whether `supportedVersions` says it means to |
 | `protocol.ping` | ping answers |
 | `protocol.unknown_method` | an unknown method returns JSON-RPC -32601, not an HTTP error |
 | `protocol.id_echo` | the response id matches the request id and `jsonrpc` is "2.0" |
