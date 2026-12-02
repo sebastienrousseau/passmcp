@@ -328,11 +328,16 @@ func (s *Session) checkStatelessness(ctx context.Context) Finding {
 	}
 
 	// Two transports means two connection pools, so the second request
-	// cannot inherit anything the first established.
-	base := &http.Client{Transport: s.Transport, Timeout: s.Opts.CallTimeout}
-	first := transport.New(s.Opts.Endpoint, base)
+	// cannot inherit anything the first established. Both carry the
+	// operator's credentials: on a protected server a bare connection is
+	// refused before the property is ever tested.
+	rt := s.Transport
+	if h, ok := s.Client.HTTP(); ok && h.Client != nil && h.Client.Transport != nil {
+		rt = h.Client.Transport
+	}
+	first := transport.New(s.Opts.Endpoint, &http.Client{Transport: rt, Timeout: s.Opts.CallTimeout})
 	first.SetDialect(dialect())
-	second := transport.New(s.Opts.Endpoint, &http.Client{Transport: s.Transport, Timeout: s.Opts.CallTimeout})
+	second := transport.New(s.Opts.Endpoint, &http.Client{Transport: rt, Timeout: s.Opts.CallTimeout})
 	second.SetDialect(dialect())
 
 	cctx := telemetry.WithPhase(ctx, "resilience", "statelessness")

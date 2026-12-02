@@ -64,3 +64,13 @@ func TestWrongAudienceOnStateless(t *testing.T) {
 	_, fs := run(t, f, cr, nil)
 	expect(t, fs, "auth.wrong_audience", Fail, "accepted a token issued for a different resource")
 }
+
+// The statelessness probe opens two fresh connections of its own. On a
+// protected server they must carry the operator's credentials, or the
+// first request is refused and the check never runs.
+func TestStatelessnessCarriesCredentials(t *testing.T) {
+	_, fs := run(t, protectedStateless(t), ccCreds(), nil)
+	if st := fs["resilience.stateless"].Status; st != Pass {
+		t.Fatalf("resilience.stateless: %s %q", st, fs["resilience.stateless"].Detail)
+	}
+}

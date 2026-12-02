@@ -51,6 +51,10 @@ project announces that a change felt big.
   `auth.wrong_audience`) now speak the server's revision too: before, a
   conformant `2026-07-28` server refused them as malformed, which hid an
   open catalogue or an accepted bad token.
+- **`resilience.stateless` runs on protected servers.** Its two fresh
+  connections carried no credentials, so a server requiring a token
+  refused the first request and the check was skipped. Both now carry the
+  operator's credentials.
 - **The RFC 9207 `iss` on an authorization redirect is compared
   exactly.** A trailing slash was trimmed from both sides first, which
   the specification forbids and which let a second issuer pass as the
