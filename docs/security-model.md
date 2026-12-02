@@ -181,7 +181,9 @@ parsers for each, and that encoder, are fuzz targets run on every push.
 (`internal/clientconf`) and `FuzzString` (`internal/termsafe`, the
 terminal-sequence filter every person-facing rendering of server text
 passes through), driven by `scripts/fuzz.sh` and
-`.github/workflows/fuzz.yml`.
+`.github/workflows/fuzz.yml`, and built with libFuzzer and
+AddressSanitizer by ClusterFuzzLite on every pull request
+(`.clusterfuzzlite/`, `.github/workflows/cflite_pr.yml`).
 
 ## 4. Threats considered and out of scope
 

@@ -18,6 +18,12 @@ project announces that a change felt big.
 
 ### Added
 
+- **ClusterFuzzLite fuzzes every pull request.** The 13 native Go fuzz
+  targets `make fuzz` runs are built with libFuzzer and AddressSanitizer
+  (`.clusterfuzzlite/`) and fuzzed for five minutes per pull request
+  (`cflite_pr.yml`). The actions and the OSS-Fuzz builder image are
+  pinned and listed in `SBOM.md`.
+
 - **Four checks for MCP `2026-07-28` rules that had none**, taking the
   inventory to 143. `protocol.meta_required` sends a request whose
   `_meta` lacks `clientCapabilities` and expects `-32602` with HTTP 400.

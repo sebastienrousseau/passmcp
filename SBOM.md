@@ -68,6 +68,7 @@ the platform's URL opener (`open`, `xdg-open` or `rundll32`) when
 | GoReleaser | Release Automation | v2+ | MIT |
 | GNU Make | Build tool | Any | GPL-3.0 |
 | golangci-lint | Linter (`make lint`) | pinned in `.github/workflows/ci.yml` | GPL-3.0 |
+| ClusterFuzzLite (`google/clusterfuzzlite` actions, OSS-Fuzz `base-builder-go` image) | Fuzzing CI (`.clusterfuzzlite/`, `cflite_pr.yml`); approved by the maintainer on 2026-12-02 | actions pinned by commit, image by digest | Apache-2.0 |
 
 ## Supply Chain Notes
 
