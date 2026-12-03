@@ -71,6 +71,12 @@ project announces that a change felt big.
   loopback or private-scheme redirect URIs, `web` otherwise, as
   `2026-07-28` requires. `auth.ClientMetadata` gains `ApplicationType`.
 - **`SBOM.md` records `golang.org/x/sys` v0.50.0**, matching `go.mod`.
+- **The family table no longer calls the six SDKs unreleased.** Each of
+  `passmcp-sdk-go`, `-python`, `-java`, `-cpp`, `-typescript` and `-rust`
+  has carried a `v0.0.10` tag and GitHub release since 2026-11-13, but its
+  purpose in `internal/ecosystem` still ended "(not yet released)", and
+  `make ecosystem` copied that into the README. A test now fails when a
+  released row says otherwise.
 
 ### Security
 

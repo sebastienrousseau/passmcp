@@ -267,6 +267,18 @@ func TestByStatusAgreesWithTheManifest(t *testing.T) {
 	}
 }
 
+// TestReleasedRowsDoNotClaimToBeUnreleased: the Purpose cell is copied into
+// the family table every README carries, so a released row whose purpose
+// still says "not yet released" tells every reader there is nothing to
+// install when there is. The status is the checked fact; the prose follows it.
+func TestReleasedRowsDoNotClaimToBeUnreleased(t *testing.T) {
+	for _, r := range ByStatus(Released) {
+		if strings.Contains(r.Purpose, "not yet released") {
+			t.Errorf("%s is released, but its purpose says %q", r.Name, r.Purpose)
+		}
+	}
+}
+
 // TestArtefactListIsSortedAndComplete: it renders into a generated table, so
 // an unstable order would make the generator's output differ run to run and
 // the drift check fail for no reason.
