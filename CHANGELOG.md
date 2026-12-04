@@ -16,7 +16,7 @@ project announces that a change felt big.
 
 ## [Unreleased]
 
-## [0.0.11]
+## [0.0.11] - 2026-12-03
 
 ### Added
 
@@ -38,6 +38,9 @@ project announces that a change felt big.
 
 ### Changed
 
+- **Require `satellion.com/passmcp-reporting` v0.0.11**, the family's
+  release that tags first, with `SBOM.md` updated to match. Its verifier
+  packages are unchanged from v0.0.10.
 - **`protocol.deprecated_features` asks for every method `2026-07-28`
   removed**: `logging/setLevel`, `resources/subscribe` and
   `resources/unsubscribe` as well as `initialize` and `ping`.
