@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 description: >-
   Signing passmcp attestations: sign the statement file with cosign, verify the signature and then the contents, and why passmcp itself does neither.

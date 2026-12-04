@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 // SPDX-License-Identifier: GPL-3.0-only
 
 //go:build ignore
@@ -161,7 +161,7 @@ func ghAssets(repo, tag string) ([]string, error) {
 func vex(args []string) error {
 	fs := flag.NewFlagSet("vex", flag.ExitOnError)
 	product := fs.String("product", "", "package URL of the release, e.g. pkg:golang/satellion.com/passmcp@v0.0.1")
-	author := fs.String("author", "Sebastien Rousseau <sebastian.rousseau@gmail.com>", "document author")
+	author := fs.String("author", "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>", "document author")
 	in := fs.String("in", "", "govulncheck -format json output (default stdin)")
 	out := fs.String("out", "", "where to write the OpenVEX document")
 	if err := fs.Parse(args); err != nil {

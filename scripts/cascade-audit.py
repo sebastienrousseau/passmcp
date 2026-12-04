@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 """Find declarations that can never apply, and breakpoints that miss real devices.
 

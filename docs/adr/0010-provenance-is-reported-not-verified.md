@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 description: >-
   Why passmcp reports what a server binary says about its own provenance and leaves signature verification to the tools built for it.

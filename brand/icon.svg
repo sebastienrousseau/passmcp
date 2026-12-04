@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 <!-- passmcp's flame on a square canvas, for favicons and app icons. The paths
      are the mark from .github/logo.svg, unmodified; only the framing is new.

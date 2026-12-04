@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 // SPDX-License-Identifier: GPL-3.0-only
 
 //go:build ignore
@@ -349,7 +349,7 @@ func render(es []entry) []byte {
 	// does not share the site-wide one with every other manual page.
 	b.WriteString("---\n")
 	// REUSE-IgnoreStart
-	b.WriteString("# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>\n")
+	b.WriteString("# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>\n")
 	b.WriteString("# SPDX-License-Identifier: GPL-3.0-only\n")
 	// REUSE-IgnoreEnd
 	b.WriteString("description: >-\n")

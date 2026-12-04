@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 // SPDX-License-Identifier: GPL-3.0-only
 
 package cra
@@ -312,7 +312,7 @@ func TestSecurityTxtNeedsItsFieldsAndThirtyDaysBeforeExpiry(t *testing.T) {
 	now := time.Date(2026, 9, 27, 0, 0, 0, 0, time.UTC)
 	good := `# satellion.com
 Contact: https://github.com/sebastienrousseau/passmcp/security/advisories/new
-contact: mailto:sebastian.rousseau@gmail.com
+contact: mailto:sebastienrousseau@users.noreply.github.com
 Expires: 2027-09-27T00:00:00Z
 Policy: https://github.com/sebastienrousseau/passmcp/security/policy
 Canonical: https://satellion.com/.well-known/security.txt

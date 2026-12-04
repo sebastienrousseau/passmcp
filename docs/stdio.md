@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 description: >-
   Diagnose an MCP server that runs as a program rather than a URL: what passmcp starts, which checks apply over a pipe, which cannot, and what it hands the child process.

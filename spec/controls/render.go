@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 // SPDX-License-Identifier: Apache-2.0
 
 package controls
@@ -24,7 +24,7 @@ func (m *Mapping) Markdown(w io.Writer) error {
 	p := &printer{w: w}
 	p.line("---")
 	// REUSE-IgnoreStart
-	p.line("# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>")
+	p.line("# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>")
 	p.line("# SPDX-License-Identifier: Apache-2.0")
 	// REUSE-IgnoreEnd
 	p.line("description: >-")

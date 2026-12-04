@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 // SPDX-License-Identifier: GPL-3.0-only
 
 package commitlint
@@ -16,8 +16,8 @@ func TestGeneratedIsOnlyTheBot(t *testing.T) {
 		"49699333+dependabot[bot]@users.noreply.github.com":   true,
 		" 49699333+Dependabot[bot]@users.noreply.github.com ": true,
 		"dependabot@example.com":                              false,
-		"sebastian.rousseau@gmail.com":                        false,
-		"":                                                    false,
+		"sebastienrousseau@users.noreply.github.com":          false,
+		"": false,
 	} {
 		if got := Generated(email); got != want {
 			t.Errorf("Generated(%q) = %v", email, got)

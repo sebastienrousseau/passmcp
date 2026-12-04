@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Governance
@@ -16,7 +16,7 @@ The **Maintainer** is the person with commit access to
 release cadence, and security of the project.
 
 **Current maintainer:** Sebastien Rousseau
-(<sebastian.rousseau@gmail.com>, GitHub: `@sebastienrousseau`).
+(<sebastienrousseau@users.noreply.github.com>, GitHub: `@sebastienrousseau`).
 
 Responsibilities:
 

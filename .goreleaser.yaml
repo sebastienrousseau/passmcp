@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 
 version: 2
@@ -154,7 +154,7 @@ nfpms:
   - id: passmcp-packages
     file_name_template: '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
     homepage: "https://github.com/sebastienrousseau/passmcp"
-    maintainer: "Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+    maintainer: "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
     description: "Onboard, test and diagnose remote Model Context Protocol servers end to end, with the credentials you were given, and write a scored step-by-step report with every request's telemetry attached."
     license: "GPL-3.0-only"
     formats:

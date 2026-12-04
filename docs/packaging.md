@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 description: >-
   For distribution maintainers: how to build passmcp reproducibly, what it depends on, and the guarantees each release artefact carries.
@@ -10,7 +10,7 @@ description: >-
 Written for distribution maintainers. Everything a packager needs to
 decide whether passmcp fits their archive, and to build it without asking.
 
-Maintainer contact: <sebastian.rousseau@gmail.com> · issues at
+Maintainer contact: <sebastienrousseau@users.noreply.github.com> · issues at
 <https://github.com/sebastienrousseau/passmcp/issues>.
 
 ## What it is

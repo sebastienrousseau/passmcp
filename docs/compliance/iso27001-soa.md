@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 description: >-
   passmcp's own Statement of Applicability against ISO/IEC 27001:2022 Annex A, as a software supplier: which controls apply to the project, how it meets them, and the file or workflow that is the evidence.

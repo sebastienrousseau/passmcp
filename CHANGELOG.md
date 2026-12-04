@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Changelog
@@ -16,7 +16,7 @@ project announces that a change felt big.
 
 ## [Unreleased]
 
-## [0.0.11]
+## [0.0.11] - 2026-12-03
 
 ### Added
 
@@ -38,6 +38,9 @@ project announces that a change felt big.
 
 ### Changed
 
+- **Require `satellion.com/passmcp-reporting` v0.0.11**, the family's
+  release that tags first, with `SBOM.md` updated to match. Its verifier
+  packages are unchanged from v0.0.10.
 - **`protocol.deprecated_features` asks for every method `2026-07-28`
   removed**: `logging/setLevel`, `resources/subscribe` and
   `resources/unsubscribe` as well as `initialize` and `ping`.
@@ -47,6 +50,11 @@ project announces that a change felt big.
 - **The embedded web shell is built with ssg 0.0.77.**
 - Dependencies: `golang.org/x/sys` v0.50.0, the `tools` module group and
   ten GitHub Actions, from Dependabot (#60, #62, #64).
+- **The maintainer's GitHub noreply address replaces the personal one**
+  in licence headers, package metadata (`CITATION.cff`, `REUSE.toml`,
+  the deb and rpm maintainer field) and the generators that write
+  headers. Conduct reports go through GitHub private vulnerability
+  reporting instead of an inbox.
 
 ### Fixed
 
