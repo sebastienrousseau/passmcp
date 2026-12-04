@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: GPL-3.0-only
 description: >-
   passmcp fleet run: check a set of MCP servers on a schedule, attest each, and fail on the changes that matter even when the score does not move.

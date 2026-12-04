@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Maintainers
@@ -12,7 +12,7 @@ succession or fork.
 
 | Role       | Name               | Contact                           | Time zone |
 |------------|--------------------|-----------------------------------|-----------|
-| Maintainer | Sebastien Rousseau | <sebastian.rousseau@gmail.com>    | Europe/London |
+| Maintainer | Sebastien Rousseau | <sebastienrousseau@users.noreply.github.com>    | Europe/London |
 |            |                    | GitHub: [@sebastienrousseau](https://github.com/sebastienrousseau) |               |
 
 Best-effort response windows:

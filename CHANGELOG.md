@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Changelog
@@ -47,6 +47,11 @@ project announces that a change felt big.
 - **The embedded web shell is built with ssg 0.0.77.**
 - Dependencies: `golang.org/x/sys` v0.50.0, the `tools` module group and
   ten GitHub Actions, from Dependabot (#60, #62, #64).
+- **The maintainer's GitHub noreply address replaces the personal one**
+  in licence headers, package metadata (`CITATION.cff`, `REUSE.toml`,
+  the deb and rpm maintainer field) and the generators that write
+  headers. Conduct reports go through GitHub private vulnerability
+  reporting instead of an inbox.
 
 ### Fixed
 

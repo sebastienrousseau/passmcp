@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0
 description: >-
   Which AICPA Trust Services Criteria (SOC 2) controls each passmcp check evidences, which it does not, and why. Generated from spec/controls/soc2.json.
