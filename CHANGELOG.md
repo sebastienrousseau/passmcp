@@ -49,7 +49,8 @@ project announces that a change felt big.
   Metadata Documents. Offered beside CIMD it still passes.
 - **The embedded web shell is built with ssg 0.0.77.**
 - Dependencies: `golang.org/x/sys` v0.50.0, the `tools` module group and
-  ten GitHub Actions, from Dependabot (#60, #62, #64).
+  ten GitHub Actions, from Dependabot (#60, #62, #64); `bubbletea`
+  v1.3.11, `bubbles` v1.0.1 and `lipgloss` v1.1.1 (#70, #71, #72).
 - **The maintainer's GitHub noreply address replaces the personal one**
   in licence headers, package metadata (`CITATION.cff`, `REUSE.toml`,
   the deb and rpm maintainer field) and the generators that write

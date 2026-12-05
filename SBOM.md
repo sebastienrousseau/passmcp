@@ -19,9 +19,9 @@ is bumped.
 |:----------|:--------|:--------|:--------|
 | `github.com/mattn/go-isatty` | v0.0.24 | Terminal detection, to decide whether the text report is coloured | MIT |
 | `github.com/spf13/cobra` | v1.10.2 | CLI framework; also renders the generated manpages and completions | Apache-2.0 |
-| `github.com/charmbracelet/bubbletea` | v1.3.10 | Terminal UI runtime: the progress view during a run and the interactive tool selector | MIT |
-| `github.com/charmbracelet/bubbles` | v1.0.0 | Progress bar, spinner and table components used by the TUI | MIT |
-| `github.com/charmbracelet/lipgloss` | v1.1.0 | Terminal styling for the TUI, the logo and the text report | MIT |
+| `github.com/charmbracelet/bubbletea` | v1.3.11 | Terminal UI runtime: the progress view during a run and the interactive tool selector | MIT |
+| `github.com/charmbracelet/bubbles` | v1.0.1 | Progress bar, spinner and table components used by the TUI | MIT |
+| `github.com/charmbracelet/lipgloss` | v1.1.1 | Terminal styling for the TUI, the logo and the text report | MIT |
 | `github.com/charmbracelet/x/term` | v0.2.2 | Terminal width, to fit `check` output and the help screen to the window | MIT |
 | `github.com/muesli/termenv` | v0.16.0 | Imported by tests only, to pin lipgloss's colour profile so coloured output can be asserted without a terminal; linked into the binary through lipgloss, which detects the terminal's profile with it | MIT |
 | `github.com/spf13/pflag` | v1.1.0 | CLI flag parsing; the shared flag groups and the flag-keyed config file | BSD-3-Clause |
